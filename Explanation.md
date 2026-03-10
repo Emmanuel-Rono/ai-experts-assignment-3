@@ -1,4 +1,4 @@
-# EXPLANATION.md
+# Explanation.md
 
 ## What was the bug?
 
@@ -24,7 +24,7 @@ The one-line replacement:
 if not isinstance(self.oauth2_token, OAuth2Token) or self.oauth2_token.expired:
 ```
 
-flips the logic: instead of checking for known-bad states, it asserts the **only safe state** — a properly typed, non-expired `OAuth2Token`. Anything else (None, dict, other) triggers a refresh, which always produces a valid `OAuth2Token` and sets the header correctly.
+flips the logic: instead of checking for known-bad states, it asserts the **only safe state** - a properly typed, non-expired `OAuth2Token`. Anything else (None, dict, other) triggers a refresh, which always produces a valid `OAuth2Token` and sets the header correctly.
 
 ## One edge case the tests still don't cover
 
